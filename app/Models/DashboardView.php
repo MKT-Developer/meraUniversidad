@@ -75,11 +75,14 @@ class DashboardView extends Model
             return null;
         }
 
-        return static::query()
+        $view = static::query()
             ->where('token', $token)
             ->whereNull('revoked_at')
             ->where('type', '!=', self::TYPE_INTERNAL)
             ->first();
+
+        // MySQL compara sin distinguir mayúsculas (collation *_ci): el token debe coincidir exacto.
+        return $view && hash_equals((string) $view->token, $token) ? $view : null;
     }
 
     public function sharedUrl(): ?string
