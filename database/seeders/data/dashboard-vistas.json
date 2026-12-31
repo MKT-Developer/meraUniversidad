@@ -1,0 +1,704 @@
+{
+ "origen": "vistas.json de Capacitación, versión 1.0, corte de ejemplo 2026-11-17",
+ "vistas": [
+  {
+   "tipo": "interna",
+   "titulo": "Dashboard maestro (equipo interno)",
+   "filtro": {},
+   "pestanas": [
+    "ranking",
+    "resumen",
+    "prioridades",
+    "calificaciones",
+    "ritmo",
+    "cursos",
+    "localidades",
+    "personas",
+    "riesgo"
+   ],
+   "selectores": [
+    "vista_previa",
+    "localidad",
+    "area"
+   ],
+   "destinatario": "Equipo de Capacitación"
+  },
+  {
+   "tipo": "interna",
+   "titulo": "Corporativo · vista interna por áreas",
+   "filtro": {
+    "localidad": "Corporativo"
+   },
+   "pestanas": [
+    "ranking",
+    "resumen",
+    "cursos",
+    "areas",
+    "personas",
+    "riesgo"
+   ],
+   "selectores": [
+    "area"
+   ],
+   "destinatario": "Equipo de Capacitación"
+  },
+  {
+   "tipo": "localidad",
+   "titulo": "Capacitación · Bajío",
+   "filtro": {
+    "localidad": "Bajío"
+   },
+   "pestanas": [
+    "ranking",
+    "resumen",
+    "cursos",
+    "personas",
+    "riesgo"
+   ],
+   "selectores": [],
+   "destinatario": "Gerencia de Bajío"
+  },
+  {
+   "tipo": "localidad",
+   "titulo": "Capacitación · Cancún Ciudad",
+   "filtro": {
+    "localidad": "Cancún Ciudad"
+   },
+   "pestanas": [
+    "ranking",
+    "resumen",
+    "cursos",
+    "personas",
+    "riesgo"
+   ],
+   "selectores": [],
+   "destinatario": "Gerencia de Cancún Ciudad"
+  },
+  {
+   "tipo": "localidad",
+   "titulo": "Capacitación · Cancún Eta",
+   "filtro": {
+    "localidad": "Cancún Eta"
+   },
+   "pestanas": [
+    "ranking",
+    "resumen",
+    "cursos",
+    "personas",
+    "riesgo"
+   ],
+   "selectores": [],
+   "destinatario": "Gerencia de Cancún Eta"
+  },
+  {
+   "tipo": "localidad",
+   "titulo": "Capacitación · Cancún Radio",
+   "filtro": {
+    "localidad": "Cancún Radio"
+   },
+   "pestanas": [
+    "ranking",
+    "resumen",
+    "cursos",
+    "personas",
+    "riesgo"
+   ],
+   "selectores": [],
+   "destinatario": "Gerencia de Cancún Radio"
+  },
+  {
+   "tipo": "localidad",
+   "titulo": "Capacitación · Cancún T2",
+   "filtro": {
+    "localidad": "Cancún T2"
+   },
+   "pestanas": [
+    "ranking",
+    "resumen",
+    "cursos",
+    "personas",
+    "riesgo"
+   ],
+   "selectores": [],
+   "destinatario": "Gerencia de Cancún T2"
+  },
+  {
+   "tipo": "localidad",
+   "titulo": "Capacitación · Cancún T3",
+   "filtro": {
+    "localidad": "Cancún T3"
+   },
+   "pestanas": [
+    "ranking",
+    "resumen",
+    "cursos",
+    "personas",
+    "riesgo"
+   ],
+   "selectores": [],
+   "destinatario": "Gerencia de Cancún T3"
+  },
+  {
+   "tipo": "localidad",
+   "titulo": "Capacitación · Cancún T4",
+   "filtro": {
+    "localidad": "Cancún T4"
+   },
+   "pestanas": [
+    "ranking",
+    "resumen",
+    "cursos",
+    "personas",
+    "riesgo"
+   ],
+   "selectores": [],
+   "destinatario": "Gerencia de Cancún T4"
+  },
+  {
+   "tipo": "localidad",
+   "titulo": "Capacitación · Ciudad Juárez",
+   "filtro": {
+    "localidad": "Ciudad Juárez"
+   },
+   "pestanas": [
+    "ranking",
+    "resumen",
+    "cursos",
+    "personas",
+    "riesgo"
+   ],
+   "selectores": [],
+   "destinatario": "Gerencia de Ciudad Juárez"
+  },
+  {
+   "tipo": "localidad",
+   "titulo": "Capacitación · Cozumel",
+   "filtro": {
+    "localidad": "Cozumel"
+   },
+   "pestanas": [
+    "ranking",
+    "resumen",
+    "cursos",
+    "personas",
+    "riesgo"
+   ],
+   "selectores": [],
+   "destinatario": "Gerencia de Cozumel"
+  },
+  {
+   "tipo": "localidad",
+   "titulo": "Capacitación · Cozumel Puertos",
+   "filtro": {
+    "localidad": "Cozumel Puertos"
+   },
+   "pestanas": [
+    "ranking",
+    "resumen",
+    "cursos",
+    "personas",
+    "riesgo"
+   ],
+   "selectores": [],
+   "destinatario": "Gerencia de Cozumel Puertos"
+  },
+  {
+   "tipo": "localidad",
+   "titulo": "Capacitación · Durango",
+   "filtro": {
+    "localidad": "Durango"
+   },
+   "pestanas": [
+    "ranking",
+    "resumen",
+    "cursos",
+    "personas",
+    "riesgo"
+   ],
+   "selectores": [],
+   "destinatario": "Gerencia de Durango"
+  },
+  {
+   "tipo": "localidad",
+   "titulo": "Capacitación · Guadalajara",
+   "filtro": {
+    "localidad": "Guadalajara"
+   },
+   "pestanas": [
+    "ranking",
+    "resumen",
+    "cursos",
+    "personas",
+    "riesgo"
+   ],
+   "selectores": [],
+   "destinatario": "Gerencia de Guadalajara"
+  },
+  {
+   "tipo": "localidad",
+   "titulo": "Capacitación · Mazatlán",
+   "filtro": {
+    "localidad": "Mazatlán"
+   },
+   "pestanas": [
+    "ranking",
+    "resumen",
+    "cursos",
+    "personas",
+    "riesgo"
+   ],
+   "selectores": [],
+   "destinatario": "Gerencia de Mazatlán"
+  },
+  {
+   "tipo": "localidad",
+   "titulo": "Capacitación · Monterrey",
+   "filtro": {
+    "localidad": "Monterrey"
+   },
+   "pestanas": [
+    "ranking",
+    "resumen",
+    "cursos",
+    "personas",
+    "riesgo"
+   ],
+   "selectores": [],
+   "destinatario": "Gerencia de Monterrey"
+  },
+  {
+   "tipo": "localidad",
+   "titulo": "Capacitación · Mérida",
+   "filtro": {
+    "localidad": "Mérida"
+   },
+   "pestanas": [
+    "ranking",
+    "resumen",
+    "cursos",
+    "personas",
+    "riesgo"
+   ],
+   "selectores": [],
+   "destinatario": "Gerencia de Mérida"
+  },
+  {
+   "tipo": "localidad",
+   "titulo": "Capacitación · Oaxaca",
+   "filtro": {
+    "localidad": "Oaxaca"
+   },
+   "pestanas": [
+    "ranking",
+    "resumen",
+    "cursos",
+    "personas",
+    "riesgo"
+   ],
+   "selectores": [],
+   "destinatario": "Gerencia de Oaxaca"
+  },
+  {
+   "tipo": "localidad",
+   "titulo": "Capacitación · Panamá",
+   "filtro": {
+    "localidad": "Panamá"
+   },
+   "pestanas": [
+    "ranking",
+    "resumen",
+    "cursos",
+    "personas",
+    "riesgo"
+   ],
+   "selectores": [],
+   "destinatario": "Gerencia de Panamá"
+  },
+  {
+   "tipo": "localidad",
+   "titulo": "Capacitación · Puerto Vallarta",
+   "filtro": {
+    "localidad": "Puerto Vallarta"
+   },
+   "pestanas": [
+    "ranking",
+    "resumen",
+    "cursos",
+    "personas",
+    "riesgo"
+   ],
+   "selectores": [],
+   "destinatario": "Gerencia de Puerto Vallarta"
+  },
+  {
+   "tipo": "localidad",
+   "titulo": "Capacitación · Tampico",
+   "filtro": {
+    "localidad": "Tampico"
+   },
+   "pestanas": [
+    "ranking",
+    "resumen",
+    "cursos",
+    "personas",
+    "riesgo"
+   ],
+   "selectores": [],
+   "destinatario": "Gerencia de Tampico"
+  },
+  {
+   "tipo": "localidad",
+   "titulo": "Capacitación · Tijuana",
+   "filtro": {
+    "localidad": "Tijuana"
+   },
+   "pestanas": [
+    "ranking",
+    "resumen",
+    "cursos",
+    "personas",
+    "riesgo"
+   ],
+   "selectores": [],
+   "destinatario": "Gerencia de Tijuana"
+  },
+  {
+   "tipo": "localidad",
+   "titulo": "Capacitación · Torreón",
+   "filtro": {
+    "localidad": "Torreón"
+   },
+   "pestanas": [
+    "ranking",
+    "resumen",
+    "cursos",
+    "personas",
+    "riesgo"
+   ],
+   "selectores": [],
+   "destinatario": "Gerencia de Torreón"
+  },
+  {
+   "tipo": "localidad",
+   "titulo": "Capacitación · Veracruz",
+   "filtro": {
+    "localidad": "Veracruz"
+   },
+   "pestanas": [
+    "ranking",
+    "resumen",
+    "cursos",
+    "personas",
+    "riesgo"
+   ],
+   "selectores": [],
+   "destinatario": "Gerencia de Veracruz"
+  },
+  {
+   "tipo": "area",
+   "titulo": "Capacitación · Corporativo · Administracion",
+   "filtro": {
+    "localidad": "Corporativo",
+    "area": "Administracion"
+   },
+   "pestanas": [
+    "ranking",
+    "resumen",
+    "cursos",
+    "personas",
+    "riesgo"
+   ],
+   "selectores": [],
+   "destinatario": "Responsable de Administracion"
+  },
+  {
+   "tipo": "area",
+   "titulo": "Capacitación · Corporativo · Auditoria",
+   "filtro": {
+    "localidad": "Corporativo",
+    "area": "Auditoria"
+   },
+   "pestanas": [
+    "ranking",
+    "resumen",
+    "cursos",
+    "personas",
+    "riesgo"
+   ],
+   "selectores": [],
+   "destinatario": "Responsable de Auditoria"
+  },
+  {
+   "tipo": "area",
+   "titulo": "Capacitación · Corporativo · Comedor",
+   "filtro": {
+    "localidad": "Corporativo",
+    "area": "Comedor"
+   },
+   "pestanas": [
+    "ranking",
+    "resumen",
+    "cursos",
+    "personas",
+    "riesgo"
+   ],
+   "selectores": [],
+   "destinatario": "Responsable de Comedor"
+  },
+  {
+   "tipo": "area",
+   "titulo": "Capacitación · Corporativo · Compras",
+   "filtro": {
+    "localidad": "Corporativo",
+    "area": "Compras"
+   },
+   "pestanas": [
+    "ranking",
+    "resumen",
+    "cursos",
+    "personas",
+    "riesgo"
+   ],
+   "selectores": [],
+   "destinatario": "Responsable de Compras"
+  },
+  {
+   "tipo": "area",
+   "titulo": "Capacitación · Corporativo · Desarrollo",
+   "filtro": {
+    "localidad": "Corporativo",
+    "area": "Desarrollo"
+   },
+   "pestanas": [
+    "ranking",
+    "resumen",
+    "cursos",
+    "personas",
+    "riesgo"
+   ],
+   "selectores": [],
+   "destinatario": "Responsable de Desarrollo"
+  },
+  {
+   "tipo": "area",
+   "titulo": "Capacitación · Corporativo · Finanzas",
+   "filtro": {
+    "localidad": "Corporativo",
+    "area": "Finanzas"
+   },
+   "pestanas": [
+    "ranking",
+    "resumen",
+    "cursos",
+    "personas",
+    "riesgo"
+   ],
+   "selectores": [],
+   "destinatario": "Responsable de Finanzas"
+  },
+  {
+   "tipo": "area",
+   "titulo": "Capacitación · Corporativo · Legal",
+   "filtro": {
+    "localidad": "Corporativo",
+    "area": "Legal"
+   },
+   "pestanas": [
+    "ranking",
+    "resumen",
+    "cursos",
+    "personas",
+    "riesgo"
+   ],
+   "selectores": [],
+   "destinatario": "Responsable de Legal"
+  },
+  {
+   "tipo": "area",
+   "titulo": "Capacitación · Corporativo · Mantenimiento Corp",
+   "filtro": {
+    "localidad": "Corporativo",
+    "area": "Mantenimiento Corp"
+   },
+   "pestanas": [
+    "ranking",
+    "resumen",
+    "cursos",
+    "personas",
+    "riesgo"
+   ],
+   "selectores": [],
+   "destinatario": "Responsable de Mantenimiento Corp"
+  },
+  {
+   "tipo": "area",
+   "titulo": "Capacitación · Corporativo · Marketing",
+   "filtro": {
+    "localidad": "Corporativo",
+    "area": "Marketing"
+   },
+   "pestanas": [
+    "ranking",
+    "resumen",
+    "cursos",
+    "personas",
+    "riesgo"
+   ],
+   "selectores": [],
+   "destinatario": "Responsable de Marketing"
+  },
+  {
+   "tipo": "area",
+   "titulo": "Capacitación · Corporativo · Mera Center",
+   "filtro": {
+    "localidad": "Corporativo",
+    "area": "Mera Center"
+   },
+   "pestanas": [
+    "ranking",
+    "resumen",
+    "cursos",
+    "personas",
+    "riesgo"
+   ],
+   "selectores": [],
+   "destinatario": "Responsable de Mera Center"
+  },
+  {
+   "tipo": "area",
+   "titulo": "Capacitación · Corporativo · Operaciones Aeropuertos",
+   "filtro": {
+    "localidad": "Corporativo",
+    "area": "Operaciones Aeropuertos"
+   },
+   "pestanas": [
+    "ranking",
+    "resumen",
+    "cursos",
+    "personas",
+    "riesgo"
+   ],
+   "selectores": [],
+   "destinatario": "Responsable de Operaciones Aeropuertos"
+  },
+  {
+   "tipo": "area",
+   "titulo": "Capacitación · Corporativo · Operaciones USA",
+   "filtro": {
+    "localidad": "Corporativo",
+    "area": "Operaciones USA"
+   },
+   "pestanas": [
+    "ranking",
+    "resumen",
+    "cursos",
+    "personas",
+    "riesgo"
+   ],
+   "selectores": [],
+   "destinatario": "Responsable de Operaciones USA"
+  },
+  {
+   "tipo": "area",
+   "titulo": "Capacitación · Corporativo · Presidencia",
+   "filtro": {
+    "localidad": "Corporativo",
+    "area": "Presidencia"
+   },
+   "pestanas": [
+    "ranking",
+    "resumen",
+    "cursos",
+    "personas",
+    "riesgo"
+   ],
+   "selectores": [],
+   "destinatario": "Responsable de Presidencia"
+  },
+  {
+   "tipo": "area",
+   "titulo": "Capacitación · Corporativo · Recursos Humanos",
+   "filtro": {
+    "localidad": "Corporativo",
+    "area": "Recursos Humanos"
+   },
+   "pestanas": [
+    "ranking",
+    "resumen",
+    "cursos",
+    "personas",
+    "riesgo"
+   ],
+   "selectores": [],
+   "destinatario": "Responsable de Recursos Humanos"
+  },
+  {
+   "tipo": "area",
+   "titulo": "Capacitación · Corporativo · Servicios Operativos",
+   "filtro": {
+    "localidad": "Corporativo",
+    "area": "Servicios Operativos"
+   },
+   "pestanas": [
+    "ranking",
+    "resumen",
+    "cursos",
+    "personas",
+    "riesgo"
+   ],
+   "selectores": [],
+   "destinatario": "Responsable de Servicios Operativos"
+  },
+  {
+   "tipo": "area",
+   "titulo": "Capacitación · Corporativo · Sistemas",
+   "filtro": {
+    "localidad": "Corporativo",
+    "area": "Sistemas"
+   },
+   "pestanas": [
+    "ranking",
+    "resumen",
+    "cursos",
+    "personas",
+    "riesgo"
+   ],
+   "selectores": [],
+   "destinatario": "Responsable de Sistemas"
+  },
+  {
+   "tipo": "area",
+   "titulo": "Capacitación · Corporativo · Ventas",
+   "filtro": {
+    "localidad": "Corporativo",
+    "area": "Ventas"
+   },
+   "pestanas": [
+    "ranking",
+    "resumen",
+    "cursos",
+    "personas",
+    "riesgo"
+   ],
+   "selectores": [],
+   "destinatario": "Responsable de Ventas"
+  },
+  {
+   "tipo": "area",
+   "titulo": "Capacitación · Corporativo · Vicepresidencia",
+   "filtro": {
+    "localidad": "Corporativo",
+    "area": "Vicepresidencia"
+   },
+   "pestanas": [
+    "ranking",
+    "resumen",
+    "cursos",
+    "personas",
+    "riesgo"
+   ],
+   "selectores": [],
+   "destinatario": "Responsable de Vicepresidencia"
+  }
+ ]
+}

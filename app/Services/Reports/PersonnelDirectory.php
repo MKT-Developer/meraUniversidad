@@ -12,7 +12,7 @@ namespace App\Services\Reports;
  */
 class PersonnelDirectory
 {
-    /** @param array<string, array{localidad: ?string, area: string, puesto: string}> $people */
+    /** @param array<string, array{localidad: ?string, area: string, puesto: string, departamento: string}> $people */
     private function __construct(private readonly array $people) {}
 
     public static function fromWorkbook(ReportWorkbookReader|FastSheetReader $reader, string $path): self
@@ -34,13 +34,16 @@ class PersonnelDirectory
             }
 
             // Si un número se repite, gana la última fila (como un dict de Python).
-            $people[$num] = OrgMapper::map($row['uni'], $row['dep'], $row['pue']);
+            // Departamento tal cual: el dashboard mensual lo usa como área de Corporativo
+            // (docs/funcionalidades/dashboard-mensual.md §5).
+            $people[$num] = OrgMapper::map($row['uni'], $row['dep'], $row['pue'])
+                + ['departamento' => ReportWorkbookReader::clean($row['dep'])];
         }
 
         return new self($people);
     }
 
-    /** @return array{localidad: ?string, area: string, puesto: string}|null */
+    /** @return array{localidad: ?string, area: string, puesto: string, departamento: string}|null */
     public function find(?string $employeeNumber): ?array
     {
         return $employeeNumber === null ? null : ($this->people[$employeeNumber] ?? null);

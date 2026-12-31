@@ -13,6 +13,10 @@ return [
     // /api/courses no cambian (el WordPress muestra el nombre de la categoría).
     'categories_enabled' => (bool) env('MERA_CATEGORIES_ENABLED', false),
 
+    // Elementos por página en TODOS los listados paginados del panel y del catálogo (pedido de Jesús,
+    // 2026-12-30: un solo estándar de 12). La API /api/courses conserva su propio per_page.
+    'per_page' => 12,
+
     // Módulos por página en el catálogo público /cursos.
     'catalog_per_page' => (int) env('MERA_CATALOG_PER_PAGE', 12),
 
@@ -71,7 +75,7 @@ return [
         // Entradas basura que se ignoran silenciosamente (exportes desde macOS/Windows).
         'ignored_entries' => ['__MACOSX/', '.DS_Store', 'Thumbs.db', 'desktop.ini'],
 
-        'per_page' => 20,
+        'per_page' => 12,
     ],
 
     'api' => [
@@ -240,11 +244,65 @@ return [
         ],
 
         // Personas por página en la consulta de colaboradores.
-        'people_per_page' => 25,
+        'people_per_page' => 12,
 
         // Excel del catálogo: tamaño máximo (KB) y filas donde se buscan los encabezados.
         'catalog_max_upload_kb' => 5120,
         'catalog_header_scan' => 10,
+    ],
+
+    /*
+    | Dashboard mensual de capacitación (docs/funcionalidades/dashboard-mensual.md §3 y §4).
+    | Reglas de Capacitación (solicitud del 2026-11-17, respuestas del 2026-12-29).
+    */
+    'dashboard' => [
+        // Localidades que no entran (Colombia sale de OrgMapper; Cancún C4 ya se excluye al cargar).
+        'excluded_localities' => ['Colombia', 'Administración', 'Administracion', 'Cancún C4', 'Cancun C4'],
+
+        // Personas que no realizan cursos: [localidad, puesto] (puesto como lo deja OrgMapper::titleCase).
+        'excluded_people' => [
+            ['Corporativo', 'Director General'],
+        ],
+
+        // Localidad de Corporativo y uniones de áreas (departamento → área).
+        'corporate_locality' => 'Corporativo',
+        'corporate_area_unions' => [
+            'Mera University' => 'Recursos Humanos',
+            'Star Island' => 'Comedor',
+        ],
+
+        // Año de los cursos (código terminado en -26).
+        'year' => (int) env('MERA_DASHBOARD_YEAR', 2026),
+
+        // Curso opcional: suma como completado a quien lo terminó; no es pendiente para quien no.
+        'optional_courses' => ['CMP-LID-003-BL-26'],
+
+        // Cursos que no piden evaluación (al 100 % ya están completos).
+        'no_evaluation_courses' => ['NEG-CUL-001-BL-26'],
+
+        // Riesgo STPS por persona con al menos un curso normativo pendiente.
+        'uma_daily' => (float) env('MERA_DASHBOARD_UMA', 117.31),   // UMA diaria 2026
+        'uma_min' => 250,
+        'uma_max' => 5000,
+
+        // Temas (course_catalog.topic). Normativos (generan riesgo STPS): 1 a 4.
+        'topics' => [
+            1 => 'Seguridad en el trabajo',
+            2 => 'Emergencias',
+            3 => 'Trato digno y bienestar',
+            4 => 'Higiene y alimentos',
+            5 => 'Negocio y servicio',
+            6 => 'Competencias y liderazgo',
+        ],
+        'regulatory_topics' => [1, 2, 3, 4],
+
+        // Calificación mínima para el análisis de reprobados (oficial: 80; el maestro la ajusta).
+        'passing_grade' => 80,
+        'passing_grade_options' => [60, 70, 80, 90],
+
+        // Barra del ranking en los reportes que se envían.
+        'ranking_yellow_below' => 0.75,
+        'ranking_red_below' => 0.70,
     ],
 
     'reports' => [

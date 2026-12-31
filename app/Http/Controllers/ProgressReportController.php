@@ -340,7 +340,7 @@ class ProgressReportController extends Controller
                 default => true,
             });
 
-        $perPage = 25;
+        $perPage = (int) config('mera.per_page', 12);
         $page = max(1, (int) $request->query('page', 1));
 
         return view('progress.survey-topics', [
@@ -393,7 +393,7 @@ class ProgressReportController extends Controller
             'statusKey' => $statusKey,
             'search' => trim((string) $request->query('q')),
             'rows' => $dashboard->people(ProgressReportItem::STATUS_KEYS[$statusKey], $request->query('q'))
-                ->paginate((int) config('mera.progress.people_per_page', 25))->onEachSide(1)->withQueryString(),
+                ->paginate((int) config('mera.progress.people_per_page', 12))->onEachSide(1)->withQueryString(),
             'counts' => $dashboard->statusCounts(),
         ]);
     }

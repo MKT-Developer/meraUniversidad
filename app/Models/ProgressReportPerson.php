@@ -18,6 +18,8 @@ class ProgressReportPerson extends Model
     // Llaves como entero: en el MySQL del servidor pueden llegar como texto y `=== $report->id` fallaría.
     protected $casts = [
         'progress_report_id' => 'integer',
+        'level' => 'integer',
+        'leader_rank' => 'integer',
     ];
 
     public function report(): BelongsTo

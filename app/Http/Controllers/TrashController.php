@@ -23,7 +23,7 @@ class TrashController extends Controller
         $courses = Course::onlyTrashed()
             ->with('group:id,name')
             ->latest('deleted_at')
-            ->paginate(20)
+            ->paginate(config('mera.per_page', 12))
             ->onEachSide(1);
 
         $restorable = $courses->getCollection()->mapWithKeys(fn (Course $c) => [

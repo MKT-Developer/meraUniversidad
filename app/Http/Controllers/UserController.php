@@ -29,7 +29,7 @@ class UserController extends Controller
             ->with('roles:id,name')
             ->tap(fn ($q) => Like::contains($q, ['name', 'email'], $search))
             ->orderBy('name')
-            ->paginate(20)
+            ->paginate(config('mera.per_page', 12))
             ->onEachSide(1)
             ->withQueryString();
 
