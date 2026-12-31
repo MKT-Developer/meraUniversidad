@@ -11,6 +11,7 @@ use App\Http\Controllers\CoursePageController;
 use App\Http\Controllers\CourseReportController;
 use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\MarketController;
+use App\Http\Controllers\MonthlyDashboardController;
 use App\Http\Controllers\PermissionController;
 use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\ProgramController;
@@ -90,6 +91,15 @@ Route::middleware('auth')->group(function () use ($panelRoles) {
             Route::get('{report}/pendientes', [CourseReportController::class, 'pending'])->name('pending');
             Route::patch('{report}/pendientes', [CourseReportController::class, 'classify'])->name('classify');
         });
+        // Dashboard mensual de capacitación (docs/funcionalidades/dashboard-mensual.md): vistas con sesión.
+        Route::prefix('dashboard-mensual')->name('monthly-dashboard.')->group(function () {
+            Route::get('/', [MonthlyDashboardController::class, 'index'])->name('index');
+            Route::get('{dashboardView:slug}', [MonthlyDashboardController::class, 'show'])->name('show');
+            Route::get('{dashboardView:slug}/datos', [MonthlyDashboardController::class, 'data'])->middleware('throttle:120,1')->name('data');
+            Route::post('{dashboardView:slug}/enlace', [MonthlyDashboardController::class, 'renewLink'])->name('link.renew');
+            Route::delete('{dashboardView:slug}/enlace', [MonthlyDashboardController::class, 'revokeLink'])->name('link.revoke');
+        });
+
         // Seguimiento anual por persona (docs/reportes/INSTRUCTIVO_REPORTE_PERSONAS.md): todos los cursos.
         Route::prefix('seguimiento')->name('progress.')->group(function () {
             Route::get('/', [ProgressReportController::class, 'index'])->name('index');
@@ -149,6 +159,16 @@ Route::get('seguimiento/compartido/{token}', [ProgressReportController::class, '
     ->where('token', '[A-Za-z0-9]{48}')
     ->middleware('throttle:60,1')
     ->name('progress.shared');
+
+// Dashboard mensual por enlace (DM-10): cada localidad y área con su token; revocable, noindex.
+Route::get('tablero/{token}', [MonthlyDashboardController::class, 'shared'])
+    ->where('token', '[A-Za-z0-9]{64}')
+    ->middleware('throttle:60,1')
+    ->name('monthly-dashboard.shared');
+Route::get('tablero/{token}/datos', [MonthlyDashboardController::class, 'sharedData'])
+    ->where('token', '[A-Za-z0-9]{64}')
+    ->middleware('throttle:120,1')
+    ->name('monthly-dashboard.shared.data');
 
 require __DIR__.'/auth.php';
 

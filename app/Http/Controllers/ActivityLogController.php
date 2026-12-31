@@ -94,7 +94,7 @@ class ActivityLogController extends Controller
             ->when($filters['desde'] ?? null, fn ($q, $d) => $q->where('created_at', '>=', Carbon::parse($d, $tz)->startOfDay()->utc()))
             ->when($filters['hasta'] ?? null, fn ($q, $d) => $q->where('created_at', '<=', Carbon::parse($d, $tz)->endOfDay()->utc()))
             ->latest()
-            ->paginate(25)
+            ->paginate(config('mera.per_page', 12))
             ->onEachSide(1)
             ->withQueryString();
 

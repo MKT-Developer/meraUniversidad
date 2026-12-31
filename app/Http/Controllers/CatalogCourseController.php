@@ -35,7 +35,7 @@ class CatalogCourseController extends Controller
             ->when($filters['alcance'], fn ($q, $scope) => $q->where('scope', $scope))
             ->tap(fn ($q) => Like::contains($q, ['code', 'short_title', 'title', 'aliases'], $filters['q']))
             ->ordered()
-            ->paginate(10)
+            ->paginate(config('mera.per_page', 12))
             ->onEachSide(1)
             ->withQueryString();
 

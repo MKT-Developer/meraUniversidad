@@ -39,7 +39,7 @@ class CatalogCourse extends Model
     protected $fillable = [
         'code', 'route', 'sub', 'number', 'modality', 'year', 'country', 'title', 'short_title',
         'reference', 'competency', 'level', 'scope', 'hours', 'instructor',
-        'aliases', 'passing_grade', 'has_evaluation', 'in_tracking',
+        'aliases', 'passing_grade', 'has_evaluation', 'in_tracking', 'topic', 'all_staff',
     ];
 
     protected $casts = [
@@ -50,6 +50,8 @@ class CatalogCourse extends Model
         'passing_grade' => 'integer',
         'has_evaluation' => 'boolean',
         'in_tracking' => 'boolean',
+        'topic' => 'integer',
+        'all_staff' => 'boolean',
     ];
 
     /** @var array<string,int>|null código o alias → id (por petición) */

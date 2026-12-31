@@ -26,7 +26,7 @@ class CourseGroupController extends Controller
     public function __construct(private readonly CourseGroupOrganizer $organizer) {}
 
     /** Carpetas por página (pedido del usuario, 2026-10-22: paginado y buscador). */
-    public const PER_PAGE = 10;
+    public const PER_PAGE = 12;
 
     public function index(Request $request): View
     {

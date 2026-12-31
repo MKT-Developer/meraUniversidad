@@ -3,6 +3,7 @@
 namespace App\Services\Reports;
 
 use App\Models\CatalogCourse;
+use App\Models\PositionPriority;
 use App\Models\ProgressReportItem;
 use Carbon\Carbon;
 use DateTimeInterface;
@@ -35,6 +36,9 @@ class ProgressReportBuilder
 
     /** @var array<string, CatalogCourse|null> */
     private array $catalog = [];
+
+    /** @var array<string, array{level: int, rank: int}>|null puesto → nivel y orden de líder */
+    private ?array $priorities = null;
 
     public function __construct(
         private readonly ReportWorkbookReader $reader,
@@ -108,6 +112,9 @@ class ProgressReportBuilder
                 'work_center' => mb_substr(ReportWorkbookReader::clean($row['centro']), 0, 150) ?: null,
                 'area' => $org['area'],
                 'position' => mb_substr($org['puesto'], 0, 150) ?: 'Sin puesto',
+                'department' => mb_substr($org['departamento'] ?? '', 0, 150) ?: null,
+                'level' => $this->priority($org['puesto'])['level'] ?? null,
+                'leader_rank' => $this->priority($org['puesto'])['rank'] ?? null,
             ];
 
             $items[] = [
@@ -167,6 +174,21 @@ class ProgressReportBuilder
         }
 
         return $this->catalog[$code];
+    }
+
+    /**
+     * Nivel en la estructura y orden de líder del puesto (docs/funcionalidades/dashboard-mensual.md §3.6),
+     * según la tabla position_priorities que se carga con el archivo de Capacitación. Sin fila: null.
+     *
+     * @return array{level: int, rank: int}|null
+     */
+    private function priority(string $position): ?array
+    {
+        $this->priorities ??= PositionPriority::query()->get(['position', 'level', 'rank'])
+            ->mapWithKeys(fn (PositionPriority $p) => [mb_strtolower($p->position) => ['level' => $p->level, 'rank' => $p->rank]])
+            ->all();
+
+        return $this->priorities[mb_strtolower($position)] ?? null;
     }
 
     /** Fecha de una celda (fecha de Excel, número de serie o texto) como Y-m-d. */
